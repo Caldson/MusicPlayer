@@ -1,0 +1,41 @@
+Commits Title:
+MusicPlayer x.x.x Updates
+
+None changes change log:
+No changes
+
+Commits:
+=====Cloudflare Workers=====                                 Cloudflare Workers Change Log
+1. New MusicPlayer APIs has online!
+=====Application Source=====                                 Application's Source Code Change Log
+1. New LoginAccount() function added, ready for the API.
+2. [main.py L29~L31] Rename the title.
+=====Application Features=====                               Application's Change Log
+1. The window's title now can show the version number.
+=====Execution File State=====                               EXE File's State
+.exe file were not build in this update yet.
+
+Releases: (Same as commits, name -> H1, seprator -> H2)
+# MusicPlayer D0.2.0 Updates
+## Cloudflare Workers
+1. New MusicPlayer APIs has online!
+## Application Source
+1. New LoginAccount() function added, ready for the API.
+2. [main.py L29~L31] Rename the title.
+## Application Features
+1. The window's title now can show the version number.
+## Execution File State
+.exe file were not build in this update yet.
+
+Commits (Copy):
+=====Cloudflare Workers=====
+=====Application Source=====
+=====Application Features=====
+=====Execution File State=====
+
+Releases (Copy):
+# MusicPlayer x.x.x Updates
+## Cloudflare Workers
+## Application Source
+## Application Features
+## Execution File State

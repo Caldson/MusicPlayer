@@ -1,0 +1,34 @@
+{
+    "dvds": [
+        {
+            "dvd-id": "DVD-001",
+            "title": "MusicPlayer v0.1.0 自带曲目DVD集",
+            "price": 0.000,
+            "tracks": [
+                { "track-id": 1, "title": "混乱-Confusion" },
+                { "track-id": 2, "title": "祈-我ら神祖と共に歩む者なり-" },
+                { "track-id": 3, "title": "玩具狂奏曲 -終焉-" },
+                { "track-id": 4, "title": "雪降り〜雪が降っている〜" },
+                { "track-id": 5, "title": "樹嶽街道" },
+                { "track-id": 6, "title": "Aleph-0" },
+                { "track-id": 7, "title": "Bounded Quietude" },
+                { "track-id": 8, "title": "Chronomia" },
+                { "track-id": 9, "title": "Clock Paradox" },
+                { "track-id": 10, "title": "DESTRUCTION 3,2,1" },
+                { "track-id": 11, "title": "Infinity Heaven" },
+                { "track-id": 12, "title": "PRAGMATISM -RESURRECTION-" },
+                { "track-id": 13, "title": "Rrhar'il" }
+            ]
+        },
+        {
+            "dvd-id": "DVD-002",
+            "title": "MusicPlayer 原版自带曲目DVD集",
+            "price": 0.000,
+            "tracks": [
+                { "track-id": 1, "title": "你曾是少年" },
+                { "track-id": 2, "title": "Sold Out" },
+                { "track-id": 3, "title": "Empire" }
+            ]
+        }
+    ]
+}
