@@ -5,6 +5,10 @@ from PIL import Image, ImageTk
 from shutil import copy
 from pystray import MenuItem as item
 from webbrowser import open as open_web
+import json
+import requests
+
+lastlogin = json.load(open(os.path.join(os.path.dirname(__file__), 'lastlogin.json'), 'r', encoding='utf-8'))
 
 try:
     ctypes.windll.shcore.SetProcessDpiAwareness(1)
@@ -22,7 +26,9 @@ if last_error == 183:
 pygame.mixer.init()
 
 player=tk.Tk()
-player.title('MusicPlayer')
+player.title('MusicPlayer D0.2.0 [Development]')
+# Release Version: MusicPlayer x.x.x
+# Development(Pre-release) Version: MusicPlayer Dx.x.x [Development]
 player.iconbitmap(f'{os.path.dirname(__file__)}/icon.ico')
 style = ttk.Style()
 style.theme_use('clam')
@@ -147,9 +153,9 @@ def show_window(icon, item):
     player.bind('<space>', switch_play)
 
 def quit_tray(icon, item):
-    icon.stop()
-    pygame.mixer.music.stop()
     player.destroy()
+    pygame.mixer.music.stop()
+    icon.stop()
 
 def on_closing():
     player.withdraw()
@@ -452,6 +458,9 @@ album = ttk.Label(album_frame, image=image_album)
 album.image = image_album
 album.pack()
 
+def LoginAccount(event=None, name=None, password=None):
+    messagebox.showinfo("提示", "登录账号功能暂未开放，请期待后续更新！")
+
 current_time_label = ttk.Label(progress_frame, text='00:00', foreground='#a0a0b0', background='#1e1e2e', font=('Segoe UI', 9))
 current_time_label.pack(side='left', padx=5)
 
@@ -461,11 +470,10 @@ progress_bar.pack(side='left', padx=5)
 duration_label = ttk.Label(progress_frame, text='00:00', foreground='#a0a0b0', background='#1e1e2e', font=('Segoe UI', 9))
 duration_label.pack(side='left', padx=5)
 
-phigros_chart_downloader_website_open = ttk.Button(button_frame, text='Phi下载器', width=10, command=lambda:open_web('https://swordalt.github.io/phigros-chart-downloader/'), style='Win11.TButton')
+phigros_chart_downloader_website_open = ttk.Button(button_frame, text='Phi下载器', width=10, command=lambda:open_web('https://swordalt.github.io/phigros-chart-downloader/'), style='Win11.TButton', state='disabled')
 phigros_chart_downloader_website_open.pack(side=tk.LEFT, padx=2)
 
 progress_bar.bind('<ButtonPress-1>', on_progress_drag_start)
 progress_bar.bind('<ButtonRelease-1>', on_progress_drag_end)
-
 
 player.mainloop()
