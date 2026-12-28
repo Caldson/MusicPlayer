@@ -370,26 +370,10 @@ def restore_list():
     if messagebox.askyesno("确认恢复", "确定要恢复列表吗？这将清除当前data文件夹中的所有内容。"):
         pygame.mixer.music.stop()
         pygame.mixer.music.unload()
-        data_dir = os.path.join(f"{os.path.dirname(__file__)}", "data")
-        rdata_dir = os.path.join(f"{os.path.dirname(__file__)}", "rdata")
-        
-        if os.path.exists(data_dir):
-            for item in os.listdir(data_dir):
-                item_path = os.path.join(data_dir, item)
-                if os.path.isdir(item_path):
-                    shutil.rmtree(item_path)
-                else:
-                    os.remove(item_path)
-        
-        if os.path.exists(rdata_dir):
-            for item in os.listdir(rdata_dir):
-                src_path = os.path.join(rdata_dir, item)
-                dst_path = os.path.join(data_dir, item)
-                if os.path.isdir(src_path):
-                    shutil.copytree(src_path, dst_path)
-                else:
-                    shutil.copy2(src_path, dst_path)
-        
+        for file1 in os.listdir(os.path.join(os.path.dirname(__file__), 'data')):
+            for file2 in os.listdir(os.path.join(os.path.dirname(__file__), 'data', file1)):
+                os.remove(os.path.join(os.path.dirname(__file__), 'data', file1, file2))
+            os.rmdir(os.path.join(os.path.dirname(__file__), 'data', file1))
         reflesh_list_music()
         messagebox.showinfo("提示", "列表恢复完成！")
 
